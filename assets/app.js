@@ -157,7 +157,7 @@
     el.input.scrollIntoView({ block: 'center', behavior: 'smooth' });
     toast('Template loaded. Fill the brackets.');
   }
-  fetch('/templates.json').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('templates.json').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
     if (el.tpl) {
       var limit = parseInt(el.tpl.getAttribute('data-limit') || '6', 10);
