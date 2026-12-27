@@ -1,0 +1,28 @@
+{
+  "templates": [
+    {"lang":"en","text":"POV: you finally [result] after [how long] of trying","why":"POV drops the viewer inside the scene in six words, so the first frame already has a story."},
+    {"lang":"en","text":"3 things I wish I knew before I started [thing]","why":"A number sets the length of the video before anyone presses play, which keeps people to the end."},
+    {"lang":"en","text":"Nobody talks about this, but [uncomfortable truth]","why":"The curiosity gap does the work: the reader has to open the caption to close it."},
+    {"lang":"en","text":"Stop [common thing]. Do this instead.","why":"A pattern interrupt in the first four words buys you the second line."},
+    {"lang":"en","text":"[Thing] in 30 seconds. No fluff.","why":"A promise about time is a promise about respect, and it makes finishing feel cheap."},
+    {"lang":"en","text":"I tried [thing] for 30 days. Here is what actually happened.","why":"A first-person experiment reads as experience, not advice, and people argue with advice but watch experiments."},
+    {"lang":"en","text":"If you are [specific person], this one is for you","why":"Calling out one person makes everyone in that group feel seen and everyone else scroll, which is fine."},
+    {"lang":"en","text":"The [thing] mistake that quietly costs you [loss]","why":"Loss framing beats gain framing on short video because the stakes arrive before the payoff."},
+    {"lang":"en","text":"Save this one. You will need it on [day or moment].","why":"A save is the strongest signal a short video can earn, and a reason to save earns it."},
+    {"lang":"en","text":"Read that again.","why":"Three words after a heavy line turn a caption into a beat. Use it once, never twice."},
+    {"lang":"hi","text":"Ye galti mat karna agar [goal] karna hai","why":"A direct warning in Hinglish lands harder with an Indian audience than the same line in English."},
+    {"lang":"hi","text":"Sirf 30 second do, phir batao kaam aaya ya nahi","why":"Asking for a verdict at the end turns a viewer into a commenter."},
+    {"lang":"hi","text":"Maine [cheez] 30 din try kiya, result khud dekho","why":"Proof over advice. The number in the middle is what makes it feel real."},
+    {"lang":"hi","text":"College walo ke liye: [tip]","why":"A named audience in the first three words filters the feed for exactly the people who will watch."},
+    {"lang":"hi","text":"Isse pehle ki [problem] ho jaye, ye kar lo","why":"Urgency without a lie: the deadline is real and it belongs to the viewer."},
+    {"lang":"hi","text":"Ek line me batao: [question]","why":"A question with a one-line answer is the cheapest comment bait there is, and it still reads as honest."}
+  ],
+  "packs": [
+    {"name":"Trading and finance","tags":["#stockmarket","#tradingforbeginners","#nifty50","#investing","#priceaction","#risktaking","#intraday","#moneytips"]},
+    {"name":"College and study","tags":["#collegelife","#studytips","#examszn","#studentlife","#placementprep","#dsa","#notes","#productivity"]},
+    {"name":"Food","tags":["#foodie","#streetfood","#easyrecipe","#homecooking","#foodreels","#recipeoftheday","#snacks","#kitchenhacks"]},
+    {"name":"Fitness","tags":["#gymtok","#homeworkout","#fitnessmotivation","#formcheck","#weightlossjourney","#calisthenics","#fitindia","#proteintips"]},
+    {"name":"Comedy","tags":["#relatable","#funnyreels","#desicomedy","#trending","#comedy","#memes","#fyp","#lol"]},
+    {"name":"Travel","tags":["#travelindia","#budgettravel","#hiddengems","#solotrip","#travelreels","#weekendtrip","#roadtrip","#incredibleindia"]}
+  ]
+}

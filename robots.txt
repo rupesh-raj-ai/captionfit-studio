@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://captionfit.pages.dev/sitemap.xml

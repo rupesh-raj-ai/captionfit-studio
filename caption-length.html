@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Caption Length: 4,000 in the App, 2,200 When Scheduled</title>
+<meta name="description" content="How long a TikTok caption can be, which limit applies to your post, how much shows before the more button, and a counter that tells you before you post.">
+<link rel="canonical" href="https://captionfit.pages.dev/caption-length">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TikTok caption length: the two numbers that matter">
+<meta property="og:description" content="4,000 characters in the app, 2,200 through the API. Here is which one your post has to fit.">
+<meta property="og:url" content="https://captionfit.pages.dev/caption-length">
+<meta property="og:image" content="https://captionfit.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-field="caption-app">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>CaptionFit</a>
+    <nav class="top">
+      <a href="/templates">Templates</a>
+      <a href="/">Counter</a>
+      <a href="/caption-length" aria-current="page">Caption length</a>
+      <a href="/bio-limit">Bio</a>
+      <a href="/hashtag-counter">Hashtags</a>
+      <a href="/limits">All limits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>TikTok caption length</h1>
+  <p class="lede">A caption typed in the app can run to 4,000 characters. The same video published through a scheduling tool is capped at 2,200. Both numbers are real, and which one applies depends on how you post.</p>
+
+  <section class="tool" aria-label="Caption counter">
+    <div class="fieldtabs" id="fieldtabs" role="tablist" aria-label="Choose a field">
+      <button data-key="caption-app" role="tab" aria-selected="true">Caption</button>
+      <button data-key="caption-api" role="tab" aria-selected="false">Scheduled caption</button>
+      <button data-key="bio" role="tab" aria-selected="false">Bio</button>
+      <button data-key="name" role="tab" aria-selected="false">Profile name</button>
+      <button data-key="username" role="tab" aria-selected="false">Username</button>
+      <button data-key="comment" role="tab" aria-selected="false">Comment</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label class="sr" for="input">Your caption</label>
+        <textarea id="input" spellcheck="true" placeholder="Paste your caption here..."></textarea>
+        <div class="meter" id="meter">
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <div class="row">
+            <span class="count"><b id="countnum">0</b> <span id="countlimit">/4,000</span></span>
+            <span id="remaining">4,000 left</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div>Words <span id="statwords">0</span></div>
+          <div>Read aloud <span id="statspeak">0s</span></div>
+          <div>Hashtags <span id="stattags">0</span></div>
+        </div>
+        <div class="taglist" id="taglist" aria-label="Hashtags found"></div>
+        <div class="actions">
+          <button class="primary" id="copybtn" type="button">Copy text</button>
+          <button id="trimbtn" type="button">Trim to fit</button>
+          <button id="clearbtn" type="button">Clear</button>
+        </div>
+        <p class="note" id="fieldnote"></p>
+      </div>
+      <div class="preview" id="preview" aria-label="Caption preview">
+        <div class="phonebar"><span>For You</span><span>0:00</span></div>
+        <div class="user"><span class="avatar">you</span><span>@yourhandle</span></div>
+        <div class="cap" id="previewcap"></div>
+        <div class="meta" id="previewfield">Caption in the app</div>
+      </div>
+    </div>
+  </section>
+
+  <h2>Which limit applies to your post</h2>
+  <table class="limits">
+    <thead><tr><th>How you post</th><th class="num">Caption limit</th><th>Where the number comes from</th></tr></thead>
+    <tbody>
+      <tr><td>From the TikTok app</td><td class="num">4,000</td><td>The box creators see in the app. Widely reported; TikTok does not state it in its Help Center.</td></tr>
+      <tr><td>Scheduled or posted through a tool</td><td class="num">2,200</td><td>TikTok's Content Posting API, which those tools publish through.</td></tr>
+    </tbody>
+  </table>
+  <p>If you post from the app, write to 4,000. If you schedule, write to 2,200. The trap is writing a long caption in the app, deciding to schedule it instead, and finding that the end of it has been cut without a warning.</p>
+
+  <h2>How much of the caption people actually see</h2>
+  <p>In the feed, the caption is collapsed to the first line or two with a "more" control. That works out to roughly the first 100 characters, though line breaks and the width of the letters move it around. TikTok does not publish the exact cut-off.</p>
+  <p>Practically, that means the first 100 characters are the caption and everything after is a footnote. Put the reason to watch first, then the detail, then the call to action, then the hashtags. The preview on this page shows the same thing: the visible part in full, the hidden part faded.</p>
+
+  <h2>What counts toward the limit</h2>
+  <p>Everything in the box: letters, spaces, punctuation, emoji, hashtags and @mentions. Two details are worth knowing.</p>
+  <p><strong>Emoji cost two.</strong> TikTok's API counts text in UTF-16 units, where most emoji take two units. The counter here uses the same measurement, so a caption with a row of emoji is longer than it looks in a word processor.</p>
+  <p><strong>Line breaks count.</strong> A newline is a character too. Formatting a caption across several lines eats into the limit faster than you expect.</p>
+
+  <div class="callout">
+    <strong>A caption that fits both.</strong> Write the hook in the first 100 characters, keep the whole thing under 2,200, and you can move the same caption between the app and a scheduler without touching it.
+  </div>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Can a TikTok caption really be 4,000 characters?</summary><p>In the app, yes. The 4,000 figure is what creators see and is widely documented, but TikTok's Help Center does not list it, so if your app shows a different number, trust your app.</p></details>
+    <details><summary>Why was my caption cut off when I scheduled it?</summary><p>Scheduling tools publish through TikTok's Content Posting API, which caps a video caption at 2,200 characters. Anything longer is trimmed at the API, not by the tool.</p></details>
+    <details><summary>Do hashtags count toward the caption limit?</summary><p>Yes. Every hashtag is part of the caption text, so a long hashtag block uses the same budget as the words above it.</p></details>
+    <details><summary>What happens if I go over?</summary><p>In the app the box simply stops accepting text. Through the API the caption is truncated, which can cut a sentence or a hashtag in half.</p></details>
+  </div>
+
+  <p class="note">Sources: TikTok for Developers, Content Posting API (video caption 2,200 UTF-16 units; photo title 90; photo description 4,000), and TikTok Help Center for bio, name and username limits. Checked December 2026.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>CaptionFit - a free text-fitting tool for short video. Not affiliated with TikTok or ByteDance.</span>
+    <nav><a href="/">Counter</a><a href="/limits">Limits</a><a href="/bio-limit">Bio</a><a href="/hashtag-counter">Hashtags</a></nav>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

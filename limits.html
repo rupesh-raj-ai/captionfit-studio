@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every TikTok Text Limit, With What TikTok Actually Documents</title>
+<meta name="description" content="Caption, bio, name, username, comment, photo title and alt text limits on TikTok, each with the source it comes from and a note where TikTok publishes no number.">
+<link rel="canonical" href="https://captionfit.pages.dev/limits">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Every TikTok text limit, with sources">
+<meta property="og:description" content="One table of TikTok character limits, with what TikTok documents and what it does not.">
+<meta property="og:url" content="https://captionfit.pages.dev/limits">
+<meta property="og:image" content="https://captionfit.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-field="caption-app">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>CaptionFit</a>
+    <nav class="top">
+      <a href="/templates">Templates</a>
+      <a href="/">Counter</a>
+      <a href="/caption-length">Caption length</a>
+      <a href="/bio-limit">Bio</a>
+      <a href="/hashtag-counter">Hashtags</a>
+      <a href="/limits" aria-current="page">All limits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>TikTok text limits</h1>
+  <p class="lede">Every character limit on a TikTok profile and post, with the source for each one. Where TikTok publishes no number, the table says so instead of repeating a guess.</p>
+  <p class="byline">Checked December 2026 against TikTok's Help Center and TikTok for Developers.</p>
+
+  <table class="limits">
+    <thead><tr><th>Field</th><th class="num">Limit</th><th>Source and note</th></tr></thead>
+    <tbody>
+      <tr><td>Video caption, in the app</td><td class="num">4,000</td><td>What the app accepts. Widely documented; not stated in the Help Center.</td></tr>
+      <tr><td>Video caption, through the API</td><td class="num">2,200</td><td>Content Posting API, measured in UTF-16 units. Every scheduling tool publishes through it.</td></tr>
+      <tr><td>Photo post description</td><td class="num">4,000</td><td>Content Posting API.</td></tr>
+      <tr><td>Photo post title</td><td class="num">90</td><td>Content Posting API.</td></tr>
+      <tr><td>Photo alt text</td><td class="num">300</td><td>Per photo. TikTok Help Center.</td></tr>
+      <tr><td>Bio</td><td class="num">80</td><td>TikTok Help Center. Some accounts report a longer box.</td></tr>
+      <tr><td>Profile name</td><td class="num">30</td><td>TikTok Help Center. Changeable once every 7 days.</td></tr>
+      <tr><td>Username</td><td class="num">24</td><td>TikTok Help Center, minimum 2. Letters, numbers, underscores and periods; no period at the end.</td></tr>
+      <tr><td>Comment</td><td class="num">150</td><td>TikTok's comment API. The Help Center publishes no number for the app.</td></tr>
+      <tr><td>Direct message</td><td class="num">not published</td><td>TikTok does not state a limit.</td></tr>
+      <tr><td>Hashtags per post</td><td class="num">not published</td><td>Creators have reported a cap of five since 2025; TikTok has not announced one.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why some of these numbers are fuzzy</h2>
+  <p>TikTok documents the limits it enforces through its API and the ones set in account settings, and it does not document everything the app does. The caption box is the clearest example: creators see 4,000 characters in the app, but the Help Center does not list that number, while the developer documentation lists 2,200 for the same field. Both are true at once, because they apply to two different paths to the same video.</p>
+  <p>Guides that quote a single number for "the TikTok caption limit" are usually quoting one of these and ignoring the other. If your account shows a different limit in the app, your account is the authority for your account.</p>
+
+  <h2>What this means when you write</h2>
+  <p>Write to the smallest limit that applies to how you plan to post. If the video might be scheduled, that is 2,200. If it will only ever be posted from the phone, 4,000. If you are unsure, 2,200 keeps every option open and still leaves room for a long caption.</p>
+  <p>For the bio, 80 characters is the number to design for, even on an account that shows more.</p>
+
+  <h2>Counting text the way TikTok does</h2>
+  <p>TikTok's API measures text in UTF-16 units. A plain letter, digit, space or newline is one unit; most emoji are two. A caption that reads as 90 characters in a word processor can measure 96 here, and the API is the one that decides whether it is accepted.</p>
+
+  <p class="note">Sources: <a href="https://developers.tiktok.com/doc/content-posting-api-reference-direct-post/" rel="nofollow noopener" target="_blank">TikTok for Developers, Content Posting API</a> and the TikTok Help Center pages for bio, nickname and username. Where a figure is not in either, the table says "not published" rather than quoting an unverified number.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>CaptionFit - a free text-fitting tool for short video. Not affiliated with TikTok or ByteDance.</span>
+    <nav><a href="/">Counter</a><a href="/caption-length">Caption</a><a href="/bio-limit">Bio</a><a href="/hashtag-counter">Hashtags</a></nav>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

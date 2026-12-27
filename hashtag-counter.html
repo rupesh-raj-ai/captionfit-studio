@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Hashtag Counter: Count Hashtags and Duplicates in a Caption</title>
+<meta name="description" content="Paste a caption to count hashtags, spot duplicates and see how many characters your hashtags use up before you post.">
+<link rel="canonical" href="https://captionfit.pages.dev/hashtag-counter">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TikTok hashtag counter">
+<meta property="og:description" content="Count hashtags in a caption, catch duplicates, and see how much of the caption they use.">
+<meta property="og:url" content="https://captionfit.pages.dev/hashtag-counter">
+<meta property="og:image" content="https://captionfit.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-field="caption-app">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>CaptionFit</a>
+    <nav class="top">
+      <a href="/templates">Templates</a>
+      <a href="/">Counter</a>
+      <a href="/caption-length">Caption length</a>
+      <a href="/bio-limit">Bio</a>
+      <a href="/hashtag-counter" aria-current="page">Hashtags</a>
+      <a href="/limits">All limits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>TikTok hashtag counter</h1>
+  <p class="lede">Paste your caption and the hashtags in it are counted, listed and checked for duplicates, with the total they add to the caption length.</p>
+
+  <section class="tool" aria-label="Hashtag counter">
+    <div class="grid">
+      <div>
+        <label class="sr" for="input">Caption with hashtags</label>
+        <textarea id="input" spellcheck="true" placeholder="Paste your caption with hashtags here..."></textarea>
+        <div class="meter" id="meter">
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <div class="row">
+            <span class="count"><b id="countnum">0</b> <span id="countlimit">/4,000</span></span>
+            <span id="remaining">4,000 left</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div>Words <span id="statwords">0</span></div>
+          <div>Read aloud <span id="statspeak">0s</span></div>
+          <div>Hashtags <span id="stattags">0</span></div>
+        </div>
+        <div class="taglist" id="taglist" aria-label="Hashtags found"></div>
+        <div class="actions">
+          <button class="primary" id="copybtn" type="button">Copy text</button>
+          <button id="trimbtn" type="button">Trim to fit</button>
+          <button id="clearbtn" type="button">Clear</button>
+        </div>
+        <p class="note" id="fieldnote"></p>
+      </div>
+      <div class="preview" id="preview" aria-label="Caption preview">
+        <div class="phonebar"><span>For You</span><span>0:00</span></div>
+        <div class="user"><span class="avatar">you</span><span>@yourhandle</span></div>
+        <div class="cap" id="previewcap"></div>
+        <div class="meta" id="previewfield">Caption in the app</div>
+      </div>
+    </div>
+  </section>
+  <p class="note">Struck-through hashtags are duplicates. TikTok does not reward repeating a tag, and every repeat still costs characters.</p>
+
+  <h2>Hashtags are part of the caption</h2>
+  <p>A hashtag is not a separate field. It is text in the caption box, which means it counts toward the limit and it appears in the feed along with everything else. Five average hashtags of twelve characters each take about 65 characters of a 2,200-character scheduled caption, which is harmless; forty of them take more than 500 and turn the caption into a wall.</p>
+  <p>They also sit in the part of the caption that most viewers never open. If the hashtags come first, the hook is behind "more". Put them last.</p>
+
+  <h2>How many hashtags to use</h2>
+  <p>TikTok's own advice has been consistent for years: a few relevant hashtags, not a block of them. Creators have reported a five-hashtag cap since 2025, but TikTok has not announced one, so treat five as a sensible habit rather than a rule.</p>
+  <p>A mix that works: one or two broad tags that describe the topic, one or two niche tags that describe this specific video, and one tag for a series or a place if you have one. Ten variations of the same word do nothing that one of them does not do already.</p>
+
+  <div class="callout warn">
+    <strong>Duplicates are the most common mistake.</strong> Copy-pasting a caption and adding a tag that is already there is invisible at a glance. The counter above strikes duplicates out so you can see them.
+  </div>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Do hashtags count toward the character limit?</summary><p>Yes, every hashtag is part of the caption text and counts toward both the 4,000 in-app limit and the 2,200 API limit.</p></details>
+    <details><summary>Does the number of hashtags affect reach?</summary><p>Relevance matters more than count. A hashtag helps when it describes the video and is used by the audience you want; a long list of unrelated tags does not create reach on its own.</p></details>
+    <details><summary>Are hashtags case sensitive?</summary><p>No. #Trading and #trading are the same tag. The counter here flags duplicates regardless of case.</p></details>
+    <details><summary>Should hashtags go at the start or the end?</summary><p>At the end. The first 100 characters are the only part most viewers see, and that space is worth more as a hook than as a tag list.</p></details>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>CaptionFit - a free text-fitting tool for short video. Not affiliated with TikTok or ByteDance.</span>
+    <nav><a href="/">Counter</a><a href="/limits">Limits</a><a href="/caption-length">Caption</a><a href="/bio-limit">Bio</a></nav>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

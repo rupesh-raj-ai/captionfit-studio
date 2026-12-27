@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaptionFit - TikTok Caption Counter, Templates &amp; Hashtag Packs</title>
+<meta name="description" content="Write a TikTok caption that fits: live character count, a preview of where the caption gets cut off, ready-made caption templates in English and Hinglish, hashtag packs and a card you can share.">
+<link rel="canonical" href="https://captionfit.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CaptionFit - write a TikTok caption that fits">
+<meta property="og:description" content="Live count, cut-off preview, caption templates and hashtag packs. Free, no sign-up.">
+<meta property="og:url" content="https://captionfit.pages.dev/">
+<meta property="og:image" content="https://captionfit.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"CaptionFit","url":"https://captionfit.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"TikTok caption counter with a cut-off preview, caption templates in English and Hinglish, and hashtag packs."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many characters can a TikTok caption have?","acceptedAnswer":{"@type":"Answer","text":"The caption box in the app takes 4,000 characters. A video published through TikTok's Content Posting API, which is what scheduling tools use, is capped at 2,200 UTF-16 units."}},
+{"@type":"Question","name":"How much of the caption shows before the more button?","acceptedAnswer":{"@type":"Answer","text":"Roughly the first 100 characters. TikTok does not publish the cut-off, so the safe habit is to put the hook in the first line."}},
+{"@type":"Question","name":"Does an emoji count as one character?","acceptedAnswer":{"@type":"Answer","text":"Most emoji take two UTF-16 units, which is how TikTok's API counts text. This counter uses the same measurement."}},
+{"@type":"Question","name":"What is the TikTok bio character limit?","acceptedAnswer":{"@type":"Answer","text":"80 characters according to TikTok's Help Center."}}
+]}]}
+</script>
+</head>
+<body data-field="caption-app">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>CaptionFit</a>
+    <nav class="top">
+      <a href="/" aria-current="page">Studio</a>
+      <a href="/templates">Templates</a>
+      <a href="/caption-length">Caption length</a>
+      <a href="/bio-limit">Bio</a>
+      <a href="/limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="hero-badge fade">Free · no sign-up · <b>works offline in your browser</b></span>
+  <h1 class="fade d1">Write a caption that <span class="grad">fits the feed</span>.</h1>
+  <p class="lede fade d2">Type or paste a caption and watch the count, the cut-off and the hashtags update as you go. Grab a template, add a hashtag pack, and save the result as a card you can post.</p>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span><i>4,000</i> characters in the app</span><span><i>2,200</i> when scheduled</span><span><i>~100</i> before "more"</span><span><i>80</i> in the bio</span><span><i>150</i> in a comment</span><span><i>24</i> in a username</span>
+    <span><i>4,000</i> characters in the app</span><span><i>2,200</i> when scheduled</span><span><i>~100</i> before "more"</span><span><i>80</i> in the bio</span><span><i>150</i> in a comment</span><span><i>24</i> in a username</span>
+  </div></div>
+
+  <section class="studio fade d3" aria-label="Caption studio">
+    <div class="panel">
+      <div class="fieldtabs" id="fieldtabs" role="tablist" aria-label="Choose a field">
+        <button data-key="caption-app" role="tab" aria-selected="true">Caption</button>
+        <button data-key="caption-api" role="tab" aria-selected="false">Scheduled</button>
+        <button data-key="bio" role="tab" aria-selected="false">Bio</button>
+        <button data-key="name" role="tab" aria-selected="false">Name</button>
+        <button data-key="username" role="tab" aria-selected="false">Username</button>
+        <button data-key="comment" role="tab" aria-selected="false">Comment</button>
+      </div>
+
+      <label class="sr" for="input">Your caption</label>
+      <textarea id="input" spellcheck="true" placeholder="POV: you finally figured out why your videos flop…"></textarea>
+
+      <div class="meter" id="meter">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="row">
+          <span class="count"><b id="countnum">0</b> <span id="countlimit">/4,000</span></span>
+          <span id="remaining">4,000 left</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div>Words <span id="statwords">0</span></div>
+        <div>Read aloud <span id="statspeak">0s</span></div>
+        <div>Hashtags <span id="stattags">0</span></div>
+      </div>
+
+      <div class="fit">
+        <div class="ring" id="fitring"></div>
+        <div class="txt" id="fittxt"><b>Fit score</b>Start typing and this fills in.</div>
+      </div>
+
+      <div class="taglist" id="taglist" aria-label="Hashtags found"></div>
+
+      <div class="actions">
+        <button class="primary" id="copybtn" type="button">Copy caption</button>
+        <button id="sharebtn" type="button">Share card</button>
+        <button id="trimbtn" type="button">Trim to fit</button>
+        <button class="ghost" id="clearbtn" type="button">Clear</button>
+      </div>
+      <p class="note" id="fieldnote"></p>
+    </div>
+
+    <div>
+      <div class="preview" id="preview" aria-label="Caption preview">
+        <div class="phonebar"><span>For You</span><span>0:00</span></div>
+        <div class="mock-video"><span>your video</span></div>
+        <div class="user"><span class="avatar">you</span><span>@yourhandle</span></div>
+        <div class="cap" id="previewcap"></div>
+        <div class="meta"><span id="previewfield">Caption in the app</span><span id="savestate"></span></div>
+      </div>
+      <div class="actions">
+        <button id="downloadbtn" type="button">Download card</button>
+      </div>
+      <p class="note">The faded part is what sits behind "more" in the feed. Everything above it is what most people read.</p>
+    </div>
+  </section>
+
+  <h2>Hashtag packs</h2>
+  <p>Tap a pack to add a set that matches the video. Duplicates are skipped, and the counter above flags any that were already there.</p>
+  <div class="chips" id="packs"></div>
+
+  <h2>Caption templates</h2>
+  <p>Each one is a structure that already works on short video, with the reason it works underneath. Load it, fill the brackets, change the words to your own.</p>
+  <div class="tpl" id="tpl" data-limit="6"></div>
+  <p class="note"><a href="/templates">See all 16 templates, English and Hinglish</a></p>
+
+  <h2>The limits at a glance</h2>
+  <table class="limits">
+    <thead><tr><th>Field</th><th class="num">Limit</th><th>What the number is based on</th></tr></thead>
+    <tbody>
+      <tr><td>Video caption, in the app</td><td class="num">4,000</td><td>What creators see in the app. Not stated in TikTok's Help Center.</td></tr>
+      <tr><td>Video caption, scheduled</td><td class="num">2,200</td><td>Content Posting API, which every scheduling tool posts through.</td></tr>
+      <tr><td>Bio</td><td class="num">80</td><td>TikTok Help Center.</td></tr>
+      <tr><td>Profile name</td><td class="num">30</td><td>TikTok Help Center, changeable once every 7 days.</td></tr>
+      <tr><td>Username</td><td class="num">24</td><td>TikTok Help Center, minimum 2 characters.</td></tr>
+      <tr><td>Comment</td><td class="num">150</td><td>TikTok's comment API. No number published for the app.</td></tr>
+      <tr><td>Photo post title</td><td class="num">90</td><td>Content Posting API.</td></tr>
+      <tr><td>Photo alt text</td><td class="num">300</td><td>TikTok Help Center, per photo.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Full sourcing, including what TikTok does not publish, is on the <a href="/limits">limits page</a>.</p>
+
+  <h2>Why the first line is the whole caption</h2>
+  <p>In the feed, the caption collapses to a line or two with a "more" control, which is roughly the first 100 characters. Everything below it exists for the small number of people who tap through. So the order that works is: the reason to watch, then the detail, then the call to action, then the hashtags.</p>
+  <p>The second thing worth knowing is which limit you are writing to. A caption typed in the app can run to 4,000 characters, but the same video scheduled through a posting tool is capped at 2,200, because those tools publish through TikTok's API. Write to 2,200 and both routes work.</p>
+
+  <div class="callout"><strong>Counting method.</strong> The counter measures UTF-16 units, the way TikTok's API measures text. Plain letters and spaces cost one, most emoji cost two, and line breaks count as well.</div>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details><summary>Is this really free?</summary><p>Yes. There is no account, no upload and no server: the counting happens in your browser, which is also why it works with the network off.</p></details>
+    <details><summary>How many characters can a TikTok caption have?</summary><p>4,000 in the app, 2,200 when published through TikTok's API. Hashtags and @mentions count toward both.</p></details>
+    <details><summary>What is the fit score?</summary><p>A quick read on how well a caption survives the feed: whether the visible part is doing work, whether a hashtag is eating the first line, how many hashtags there are and whether any repeat. It is a writing prompt, not a prediction of views.</p></details>
+    <details><summary>Do emoji count as two characters?</summary><p>Most do, because TikTok's API measures UTF-16 units. The counter uses the same measurement, so what you see here is what the API accepts.</p></details>
+    <details><summary>Can I share the card?</summary><p>Yes. Share card renders your caption into an image sized for a story or a post. On a phone it opens the share sheet; on a desktop it downloads the image.</p></details>
+  </div>
+
+  <h2>Other pages</h2>
+  <div class="cards">
+    <a href="/templates"><h3>Templates</h3><p>16 caption structures in English and Hinglish, each with why it works.</p></a>
+    <a href="/caption-length"><h3>Caption length</h3><p>4,000 or 2,200, and what shows before "more".</p></a>
+    <a href="/bio-limit"><h3>Bio</h3><p>The 80-character bio, with examples that fit.</p></a>
+    <a href="/limits"><h3>All limits</h3><p>Every text limit with its source.</p></a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>CaptionFit - a free text tool for short video. Not affiliated with TikTok or ByteDance.</span>
+    <nav><a href="/templates">Templates</a><a href="/limits">Limits</a><a href="/caption-length">Caption</a><a href="/bio-limit">Bio</a></nav>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
